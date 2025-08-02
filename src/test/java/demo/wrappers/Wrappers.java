@@ -19,4 +19,21 @@ public class Wrappers {
     /*
      * Write your selenium wrappers here
      */
+
+    WebDriver driver;
+    WebDriverWait wait;
+
+    // Constructor to initialize driver and wait
+    public Wrappers(WebDriver driver) {
+        this.driver = driver;
+        this.wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+    }
+
+    
+    public void searchBox(By locator, String text) {
+        WebElement element = wait.until(ExpectedConditions.elementToBeClickable(locator));
+        element.click();
+        element.sendKeys(text);
+    }
+
 }
